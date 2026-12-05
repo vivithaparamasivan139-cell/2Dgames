@@ -1,0 +1,11 @@
+{
+  "name": "G1132: Herbarium Planisphere",
+  "short_name": "Herbarium",
+  "description": "Control pressed-flora planisphere networks inside tidal botanical glass conservatories to open sky portals while evading spore-drift contamination.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#081414",
+  "theme_color": "#0b1918"
+}
+

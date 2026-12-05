@@ -1,0 +1,9 @@
+{
+  "name": "herbarium-planisphere",
+  "version": "1.0.0",
+  "description": "G1132: Herbarium Planisphere - 2D HTML5 Canvas Botanical Puzzle-Action Game",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/verify_game.mjs"
+  }
+}

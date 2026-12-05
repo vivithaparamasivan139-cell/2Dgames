@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1918" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>G1132: Herbarium Planisphere</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas" aria-label="Herbarium Planisphere Game Canvas"></canvas>
+
+    <!-- In-Game HUD -->
+    <div id="hud" class="hud hidden" aria-hidden="true">
+      <div class="hud-top">
+        <div class="hud-panel hud-left">
+          <div class="hud-level-badge">
+            <span id="hudLevelNum">LVL 1</span>
+            <span id="hudLevelName" class="hud-level-name">The Seedbed Atrium</span>
+          </div>
+          <div class="hud-stats-row">
+            <div class="hud-hearts" id="hudHearts" title="Botanist Vitality"></div>
+            <div class="hud-specimens" title="Pressed Flora Specimens">
+              <span class="specimen-icon">✿</span>
+              <span id="hudSpecimens">0/3</span>
+            </div>
+            <div class="hud-score">
+              <span class="score-label">SCORE</span>
+              <span id="hudScore">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-panel hud-center">
+          <div class="tide-header">
+            <span id="hudTideIcon" class="tide-icon">≈</span>
+            <span id="hudTideLabel" class="tide-label">CALM TIDE</span>
+            <span id="hudTideTimer" class="tide-timer">0.0s</span>
+          </div>
+          <div class="tide-bar-track">
+            <div id="hudTideBar" class="tide-bar-fill"></div>
+            <div class="tide-bar-center-mark"></div>
+          </div>
+          <div id="hudObjective" class="hud-objective">Align 1 planisphere to open the Sky Portal</div>
+        </div>
+
+        <div class="hud-panel hud-right">
+          <button id="btnHudRestart" class="icon-btn" type="button" title="Quick Restart (R)" aria-label="Restart Level">↻</button>
+          <button id="btnHudPause" class="icon-btn" type="button" title="Pause (Esc / P)" aria-label="Pause Game">❚❚</button>
+        </div>
+      </div>
+
+      <!-- Contextual Prompt / Tutorial Banner -->
+      <div id="hudBanner" class="hud-banner hidden"></div>
+
+      <!-- Boss Health Bar (Level 6) -->
+      <div id="hudBossBar" class="hud-boss-bar hidden">
+        <div class="boss-title">MYCELIAL APEX — BLIGHT SHIELDS</div>
+        <div class="boss-track">
+          <div id="hudBossFill" class="boss-fill"></div>
+        </div>
+      </div>
+
+      <!-- Android / Touch Controls Overlay -->
+      <div id="touchControls" class="touch-controls hidden">
+        <div id="touchStickZone" class="touch-stick-zone">
+          <div id="touchStickBase" class="touch-stick-base">
+            <div id="touchStickKnob" class="touch-stick-knob"></div>
+          </div>
+        </div>
+        <div class="touch-actions">
+          <button id="btnTouchSwitch" class="touch-btn touch-btn-secondary" type="button" aria-label="Switch Ring or Focus">RING</button>
+          <div class="touch-spin-row">
+            <button id="btnTouchCCW" class="touch-btn touch-btn-spin" type="button" aria-label="Spin Counter-Clockwise">⟲</button>
+            <button id="btnTouchCW" class="touch-btn touch-btn-spin" type="button" aria-label="Spin Clockwise">⟳</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Menu Screen -->
+    <div id="screenMenu" class="screen active">
+      <div class="card menu-card">
+        <div class="botanical-crest">✧ ✿ ✧</div>
+        <div class="game-code">G1132</div>
+        <h1 class="game-title">Herbarium Planisphere</h1>
+        <p class="game-subtitle">
+          Align pressed-flora star wheels inside tidal glass conservatories to reveal constellations and open sky portals—before spore-drift contamination overwhelms the dome.
+        </p>
+
+        <div class="menu-progress-pill" id="menuProgressPill">
+          Conservatories Cleared: <strong id="menuClearedCount">0 / 6</strong>
+        </div>
+
+        <div class="btn-stack">
+          <button id="btnPlayContinue" class="btn btn-primary" type="button">Play Game</button>
+          <button id="btnLevelSelect" class="btn btn-secondary" type="button">Level Selection</button>
+          <button id="btnHowToPlay" class="btn btn-ghost" type="button">Field Guide &amp; Controls</button>
+          <button id="btnSettings" class="btn btn-ghost" type="button">Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Selection Screen -->
+    <div id="screenLevels" class="screen">
+      <div class="card wide-card">
+        <div class="screen-header">
+          <button id="btnLevelsBack" class="btn btn-small btn-ghost" type="button">← Back</button>
+          <h2>Conservatory Atlas</h2>
+          <div class="header-stat" id="levelsTotalScore">Total: 0 pts</div>
+        </div>
+        <p class="screen-lead">Complete each conservatory to unlock the next astral tide chamber. Replay any unlocked level to earn all 3 Pressed-Flora Stars.</p>
+        <div id="levelGrid" class="level-grid"></div>
+      </div>
+    </div>
+
+    <!-- Field Guide / How To Play Screen -->
+    <div id="screenGuide" class="screen">
+      <div class="card wide-card">
+        <div class="screen-header">
+          <button id="btnGuideBack" class="btn btn-small btn-ghost" type="button">← Back</button>
+          <h2>Botanist's Field Guide</h2>
+          <span></span>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-item">
+            <h3>1. Spin Planispheres</h3>
+            <p>Walk up to a brass planisphere pedestal and rotate its pressed-flora rings until the glowing star-markers align with the golden target notch.</p>
+          </div>
+          <div class="guide-item">
+            <h3>2. Watch the Tides</h3>
+            <p>Tide currents reverse between <strong>Ebb</strong> and <strong>Flood</strong>. Currents gently push you and energized tide-locked dials only lock during their matching tide phase.</p>
+          </div>
+          <div class="guide-item">
+            <h3>3. Evade Spore-Drift</h3>
+            <p>Fungal spore clouds ride the tidal winds and patrol corridors. Contact drains vitality and destabilizes unsealed dials. Collect <strong>Starlight Dewdrops</strong> to heal.</p>
+          </div>
+          <div class="guide-item">
+            <h3>4. Controls</h3>
+            <p><strong>Desktop:</strong> <code>WASD</code> / <code>Arrows</code> move • <code>Q</code>/<code>E</code> or <code>Z</code>/<code>X</code> spin dial • <code>Space</code> switch inner/outer ring • Mouse drag on nearby dials.<br/>
+            <strong>Android / Touch:</strong> Left thumbstick moves • <code>⟲</code> / <code>⟳</code> spin • <code>RING</code> switches rings • Drag directly on dials.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="screenSettings" class="screen">
+      <div class="card">
+        <div class="screen-header">
+          <button id="btnSettingsBack" class="btn btn-small btn-ghost" type="button">← Back</button>
+          <h2>Settings</h2>
+          <span></span>
+        </div>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span>
+              <strong>Sound Effects</strong>
+              <small>Planisphere chimes, tidal swells &amp; spore alerts</small>
+            </span>
+            <input id="optSfx" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span>
+              <strong>Conservatory Ambience</strong>
+              <small>Soft harmonic drone during gameplay</small>
+            </span>
+            <input id="optAmbience" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span>
+              <strong>On-Screen Touch Controls</strong>
+              <small>Auto-detect touchscreens, or force Always On / Off</small>
+            </span>
+            <select id="optTouchMode">
+              <option value="auto">Auto (Mobile/Touch)</option>
+              <option value="on">Always On</option>
+              <option value="off">Off</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>
+              <strong>Dial Magnetic Snap Assist</strong>
+              <small>Gentle snap-lock feedback near constellation angles</small>
+            </span>
+            <input id="optSnapAssist" type="checkbox" checked />
+          </label>
+          <div class="setting-row danger-row">
+            <span>
+              <strong>Reset Saved Progress</strong>
+              <small>Clears unlocked levels, stars, and high scores</small>
+            </span>
+            <button id="btnResetProgress" class="btn btn-small btn-danger" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="screenPause" class="screen modal-screen">
+      <div class="card modal-card">
+        <div class="modal-tag">OBSERVATION PAUSED</div>
+        <h2 id="pauseLevelTitle">Level 1</h2>
+        <div class="btn-stack">
+          <button id="btnResume" class="btn btn-primary" type="button">Resume</button>
+          <button id="btnPauseRestart" class="btn btn-secondary" type="button">Restart Level</button>
+          <button id="btnPauseSettings" class="btn btn-ghost" type="button">Settings</button>
+          <button id="btnPauseLevels" class="btn btn-ghost" type="button">Level Selection</button>
+          <button id="btnPauseMenu" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="screenGameOver" class="screen modal-screen">
+      <div class="card modal-card">
+        <div class="modal-tag danger-tag">SPORE CONTAMINATION</div>
+        <h2>Conservatory Overwhelmed</h2>
+        <p id="gameOverReason" class="modal-desc">The spore-drift overwhelmed your vitality before the sky portal opened.</p>
+        <div class="summary-box">
+          <div><span>Level</span><strong id="goLevel">1</strong></div>
+          <div><span>Score</span><strong id="goScore">0</strong></div>
+        </div>
+        <div class="btn-stack">
+          <button id="btnRetry" class="btn btn-primary" type="button">Try Again</button>
+          <button id="btnGoLevels" class="btn btn-secondary" type="button">Level Selection</button>
+          <button id="btnGoMenu" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Complete Modal -->
+    <div id="screenComplete" class="screen modal-screen">
+      <div class="card modal-card">
+        <div class="modal-tag success-tag">SKY PORTAL OPENED</div>
+        <h2 id="completeTitle">Level Complete!</h2>
+        <div class="stars-display" id="completeStars">★ ★ ★</div>
+        <div class="summary-box">
+          <div><span>Base &amp; Collectibles</span><strong id="lcBaseScore">0</strong></div>
+          <div><span>Vitality &amp; Time Bonus</span><strong id="lcBonusScore">0</strong></div>
+          <div><span>Specimens Pressed</span><strong id="lcSpecimens">0 / 3</strong></div>
+          <div class="total-row"><span>Total Level Score</span><strong id="lcTotalScore">0</strong></div>
+        </div>
+        <div class="btn-stack">
+          <button id="btnNextLevel" class="btn btn-primary" type="button">Next Conservatory →</button>
+          <button id="btnCompleteReplay" class="btn btn-secondary" type="button">Replay Level</button>
+          <button id="btnCompleteLevels" class="btn btn-ghost" type="button">Level Selection</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Final Victory Screen -->
+    <div id="screenVictory" class="screen modal-screen">
+      <div class="card modal-card victory-card">
+        <div class="botanical-crest">✦ ✿ ✦</div>
+        <div class="modal-tag success-tag">ZENITH PURIFIED</div>
+        <h2>Grand Conservatory Restored!</h2>
+        <p class="modal-desc">
+          You harmonized every pressed-flora planisphere across the reversing tides, shattered the Mycelial Apex, and opened the Zenith Sky Portal.
+        </p>
+        <div class="summary-box">
+          <div><span>Final Level Score</span><strong id="vicLevelScore">0</strong></div>
+          <div><span>Total Campaign Score</span><strong id="vicTotalScore">0</strong></div>
+          <div><span>Specimens &amp; Stars</span><strong id="vicStars">0 / 18 ★</strong></div>
+        </div>
+        <div class="btn-stack">
+          <button id="btnVictoryLevels" class="btn btn-primary" type="button">Replay Any Level</button>
+          <button id="btnVictoryMenu" class="btn btn-secondary" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Game Modules (classic defer order for 100% file:// & Android WebView compatibility) -->
+  <script defer src="src/storage.js"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/levels.js"></script>
+  <script defer src="src/entities.js"></script>
+  <script defer src="src/renderer.js"></script>
+  <script defer src="src/input.js"></script>
+  <script defer src="src/ui.js"></script>
+  <script defer src="src/engine.js"></script>
+</body>
+</html>
+
