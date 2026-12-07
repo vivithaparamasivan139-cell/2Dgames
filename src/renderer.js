@@ -16,6 +16,7 @@
       this.bgCache.width = worldW;
       this.bgCache.height = worldH;
       this.cachedLevelId = null;
+      this.reducedMotion = false;
 
       this.ambientStars = Array.from({ length: 45 }, () => ({
         x: Math.random() * worldW,
@@ -97,6 +98,19 @@
       ctx.strokeStyle = 'rgba(79, 212, 164, 0.2)';
       ctx.lineWidth = 2;
       ctx.strokeRect(32, 32, w - 64, h - 64);
+
+      // Corner brass rivets on conservatory frame
+      ctx.fillStyle = 'rgba(229, 193, 114, 0.72)';
+      [
+        [28, 28],
+        [w - 28, 28],
+        [28, h - 28],
+        [w - 28, h - 28]
+      ].forEach(([rx, ry]) => {
+        ctx.beginPath();
+        ctx.arc(rx, ry, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
       ctx.restore();
     }
 
@@ -128,7 +142,7 @@
       // Subtle twinkling stars through glass roof
       for (let i = 0; i < this.ambientStars.length; i++) {
         const s = this.ambientStars[i];
-        const alpha = 0.25 + 0.35 * Math.sin(state.time * 1.8 + s.phase);
+        const alpha = this.reducedMotion ? 0.35 : 0.25 + 0.35 * Math.sin(state.time * 1.8 + s.phase);
         ctx.fillStyle = `rgba(245, 229, 178, ${alpha.toFixed(2)})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
