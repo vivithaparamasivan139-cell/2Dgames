@@ -1,0 +1,8 @@
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Node & logs
+node_modules/
+*.log
