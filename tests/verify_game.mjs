@@ -293,10 +293,10 @@ console.log('✓ Level 3 gear coupling & Level 4 phase-locked tide dials verifie
 // 7. Focused Level 5 spore-haze & Level 6 boss shield assertions
 Engine.startLevel(5);
 const l5Dial = Engine.state.planispheres[0];
-const orbitSpore = Engine.state.spores.find((s) => s.type === 'orbit');
-assert.ok(orbitSpore, 'Level 5 must include orbiting spore-cyclones');
-orbitSpore.x = l5Dial.x;
-orbitSpore.y = l5Dial.y;
+const hunterSpore = Engine.state.spores.find((s) => s.type === 'hunter');
+assert.ok(hunterSpore, 'Level 5 must include hunter spores');
+hunterSpore.x = l5Dial.x;
+hunterSpore.y = l5Dial.y;
 Engine.update(0.016);
 assert.ok(l5Dial.hazeTimer > 0, 'Spore passing over unsealed Level 5 dial should apply spore haze');
 
