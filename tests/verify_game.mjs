@@ -271,5 +271,24 @@ l2Rider.update(0.25, 1, Engine.state.player, []);
 assert.notEqual(l2Rider.x, xStart, 'Level 2 tideRider must move during Flood tide');
 console.log('✓ Level 1 tutorial & Level 2 tide-rider physics verified.');
 
+// 6. Focused Level 3 gear coupling & Level 4 tide-lock assertions
+Engine.startLevel(3);
+const l3P1 = Engine.state.planispheres[0];
+const l3P2 = Engine.state.planispheres[1];
+const p2Before = l3P2.rings[0].angle;
+l3P1.rotateActiveRing(1, 0.4, Engine.state.planispheres, true, 'flood');
+assert.notEqual(l3P2.rings[0].angle, p2Before, 'Level 3 Planisphere A must gear-drive Planisphere B');
+
+Engine.startLevel(4);
+const floodDial = Engine.state.planispheres.find((p) => p.tideLock === 'flood');
+const ebbDial = Engine.state.planispheres.find((p) => p.tideLock === 'ebb');
+assert.ok(floodDial && ebbDial, 'Level 4 must have both Flood-locked and Ebb-locked dials');
+floodDial.rings[0].angle = floodDial.rings[0].targetAngle;
+floodDial.evaluateAlignment(true, 'ebb');
+assert.equal(floodDial.locked, false, 'Flood-locked dial must stay unlocked during Ebb');
+floodDial.evaluateAlignment(true, 'flood');
+assert.equal(floodDial.locked, true, 'Flood-locked dial must seal during Flood');
+console.log('✓ Level 3 gear coupling & Level 4 phase-locked tide dials verified.');
+
 Storage.resetAll();
 console.log('ALL FULL-ENGINE VERIFICATION TESTS PASSED!');
