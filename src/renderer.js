@@ -161,6 +161,16 @@
       this.renderPlayer(ctx, state.player, state.time);
       this.renderParticles(ctx, state.particles);
 
+      // Subtle tide-reversal perimeter shimmer
+      if (state.tideShiftFlash > 0 && !this.reducedMotion) {
+        ctx.strokeStyle =
+          state.tideState === 'flood'
+            ? `rgba(91, 210, 240, ${(state.tideShiftFlash * 0.55).toFixed(2)})`
+            : `rgba(244, 183, 103, ${(state.tideShiftFlash * 0.55).toFixed(2)})`;
+        ctx.lineWidth = 8;
+        ctx.strokeRect(24, 24, this.worldW - 48, this.worldH - 48);
+      }
+
       ctx.restore();
     }
 
@@ -345,6 +355,14 @@
       ctx.stroke();
 
       if (portal.open) {
+        if (portal.shockwave > 0 && portal.shockwave < 1 && !this.reducedMotion) {
+          ctx.strokeStyle = `rgba(124, 240, 198, ${(1 - portal.shockwave).toFixed(2)})`;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, portal.radius + portal.shockwave * 48, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
         const g = ctx.createRadialGradient(0, 0, 4, 0, 0, portal.radius);
         g.addColorStop(0, '#ffffff');
         g.addColorStop(0.35, '#86f7d2');
