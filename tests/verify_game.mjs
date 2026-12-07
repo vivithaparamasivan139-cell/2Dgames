@@ -256,4 +256,20 @@ console.log('✓ Game Over & Retry flow verified.');
 
 // Clean up test save state
 Storage.resetAll();
+
+// 5. Focused Level 1 & Level 2 mechanics verification
+Engine.startLevel(1);
+assert.equal(Engine.state.level.tide.enabled, false, 'Level 1 tutorial should disable tide current push');
+assert.equal(Engine.state.planispheres.length, 1, 'Level 1 should have 1 Silver Fern planisphere');
+
+Engine.startLevel(2);
+assert.equal(Engine.state.level.tide.enabled, true, 'Level 2 must enable reversing tide currents');
+const l2Rider = Engine.state.spores.find((s) => s.type === 'tideRider');
+assert.ok(l2Rider, 'Level 2 must include tideRider spores');
+const xStart = l2Rider.x;
+l2Rider.update(0.25, 1, Engine.state.player, []);
+assert.notEqual(l2Rider.x, xStart, 'Level 2 tideRider must move during Flood tide');
+console.log('✓ Level 1 tutorial & Level 2 tide-rider physics verified.');
+
+Storage.resetAll();
 console.log('ALL FULL-ENGINE VERIFICATION TESTS PASSED!');
