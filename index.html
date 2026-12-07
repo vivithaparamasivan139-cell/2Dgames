@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1918" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -11,6 +13,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles/main.css" />
 </head>
+
 <body>
   <div id="app">
     <canvas id="gameCanvas" aria-label="Herbarium Planisphere Game Canvas"></canvas>
@@ -50,8 +53,10 @@
         </div>
 
         <div class="hud-panel hud-right">
-          <button id="btnHudRestart" class="icon-btn" type="button" title="Quick Restart (R)" aria-label="Restart Level">↻</button>
-          <button id="btnHudPause" class="icon-btn" type="button" title="Pause (Esc / P)" aria-label="Pause Game">❚❚</button>
+          <button id="btnHudRestart" class="icon-btn" type="button" title="Quick Restart (R)"
+            aria-label="Restart Level">↻</button>
+          <button id="btnHudPause" class="icon-btn" type="button" title="Pause (Esc / P)"
+            aria-label="Pause Game">❚❚</button>
         </div>
       </div>
 
@@ -74,10 +79,13 @@
           </div>
         </div>
         <div class="touch-actions">
-          <button id="btnTouchSwitch" class="touch-btn touch-btn-secondary" type="button" aria-label="Switch Ring or Focus">RING</button>
+          <button id="btnTouchSwitch" class="touch-btn touch-btn-secondary" type="button"
+            aria-label="Switch Ring or Focus">RING</button>
           <div class="touch-spin-row">
-            <button id="btnTouchCCW" class="touch-btn touch-btn-spin" type="button" aria-label="Spin Counter-Clockwise">⟲</button>
-            <button id="btnTouchCW" class="touch-btn touch-btn-spin" type="button" aria-label="Spin Clockwise">⟳</button>
+            <button id="btnTouchCCW" class="touch-btn touch-btn-spin" type="button"
+              aria-label="Spin Counter-Clockwise">⟲</button>
+            <button id="btnTouchCW" class="touch-btn touch-btn-spin" type="button"
+              aria-label="Spin Clockwise">⟳</button>
           </div>
         </div>
       </div>
@@ -90,7 +98,8 @@
         <div class="game-code">G1132</div>
         <h1 class="game-title">Herbarium Planisphere</h1>
         <p class="game-subtitle">
-          Align pressed-flora star wheels inside tidal glass conservatories to reveal constellations and open sky portals—before spore-drift contamination overwhelms the dome.
+          Align pressed-flora star wheels inside tidal glass conservatories to reveal constellations and open sky
+          portals—before spore-drift contamination overwhelms the dome.
         </p>
 
         <div class="menu-progress-pill" id="menuProgressPill">
@@ -114,7 +123,8 @@
           <h2>Conservatory Atlas</h2>
           <div class="header-stat" id="levelsTotalScore">Total: 0 pts</div>
         </div>
-        <p class="screen-lead">Complete each conservatory to unlock the next astral tide chamber. Replay any unlocked level to earn all 3 Pressed-Flora Stars.</p>
+        <p class="screen-lead">Complete each conservatory to unlock the next astral tide chamber. Replay any unlocked
+          level to earn all 3 Pressed-Flora Stars.</p>
         <div id="levelGrid" class="level-grid"></div>
       </div>
     </div>
@@ -130,20 +140,27 @@
         <div class="guide-grid">
           <div class="guide-item">
             <h3>1. Spin Planispheres</h3>
-            <p>Walk up to a brass planisphere pedestal and rotate its pressed-flora rings until the glowing star-markers align with the golden target notch.</p>
+            <p>Walk up to a brass planisphere pedestal and rotate its pressed-flora rings until the glowing star-markers
+              align with the golden target notch.</p>
           </div>
           <div class="guide-item">
             <h3>2. Watch the Tides</h3>
-            <p>Tide currents reverse between <strong>Ebb</strong> and <strong>Flood</strong>. Currents gently push you and energized tide-locked dials only lock during their matching tide phase.</p>
+            <p>Tide currents reverse between <strong>Ebb</strong> and <strong>Flood</strong>. Currents gently push you
+              and energized tide-locked dials only lock during their matching tide phase.</p>
           </div>
           <div class="guide-item">
             <h3>3. Evade Spore-Drift</h3>
-            <p>Fungal spore clouds ride the tidal winds and patrol corridors. Contact drains vitality and destabilizes unsealed dials. Collect <strong>Starlight Dewdrops</strong> to heal.</p>
+            <p>Fungal spore clouds ride the tidal winds and patrol corridors. Contact drains vitality and destabilizes
+              unsealed dials. Collect <strong>Starlight Dewdrops</strong> to heal.</p>
           </div>
           <div class="guide-item">
             <h3>4. Controls</h3>
-            <p><strong>Desktop:</strong> <code>WASD</code> / <code>Arrows</code> move • <code>Q</code>/<code>E</code> or <code>Z</code>/<code>X</code> spin dial • <code>Space</code> switch inner/outer ring • Mouse drag on nearby dials.<br/>
-            <strong>Android / Touch:</strong> Left thumbstick moves • <code>⟲</code> / <code>⟳</code> spin • <code>RING</code> switches rings • Drag directly on dials.</p>
+            <p><strong>Desktop:</strong> <code>WASD</code> / <code>Arrows</code> move • <code>Q</code>/<code>E</code> or
+              <code>Z</code>/<code>X</code> spin dial • <code>Space</code> switch inner/outer ring • Mouse drag on
+              nearby dials.<br />
+              <strong>Android / Touch:</strong> Left thumbstick moves • <code>⟲</code> / <code>⟳</code> spin •
+              <code>RING</code> switches rings • Drag directly on dials.
+            </p>
           </div>
         </div>
       </div>
@@ -221,7 +238,8 @@
       <div class="card modal-card">
         <div class="modal-tag danger-tag">SPORE CONTAMINATION</div>
         <h2>Conservatory Overwhelmed</h2>
-        <p id="gameOverReason" class="modal-desc">The spore-drift overwhelmed your vitality before the sky portal opened.</p>
+        <p id="gameOverReason" class="modal-desc">The spore-drift overwhelmed your vitality before the sky portal
+          opened.</p>
         <div class="summary-box">
           <div><span>Level</span><strong id="goLevel">1</strong></div>
           <div><span>Score</span><strong id="goScore">0</strong></div>
@@ -261,7 +279,8 @@
         <div class="modal-tag success-tag">ZENITH PURIFIED</div>
         <h2>Grand Conservatory Restored!</h2>
         <p class="modal-desc">
-          You harmonized every pressed-flora planisphere across the reversing tides, shattered the Mycelial Apex, and opened the Zenith Sky Portal.
+          You harmonized every pressed-flora planisphere across the reversing tides, shattered the Mycelial Apex, and
+          opened the Zenith Sky Portal.
         </p>
         <div class="summary-box">
           <div><span>Final Level Score</span><strong id="vicLevelScore">0</strong></div>
@@ -286,5 +305,5 @@
   <script defer src="src/ui.js"></script>
   <script defer src="src/engine.js"></script>
 </body>
-</html>
 
+</html>
