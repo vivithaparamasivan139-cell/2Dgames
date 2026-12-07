@@ -233,6 +233,7 @@
         tideFactor: cfg.tide.enabled ? 1 : 0,
         tideState: cfg.tide.enabled ? 'flood' : 'calm',
         prevTideSign: 1,
+        tideShiftFlash: 0,
         timeToTideShift: cfg.tide.period * 0.5,
         specimensCollected: 0,
         totalSpecimens: collectibles.filter((c) => c.type === 'specimen').length
@@ -307,6 +308,9 @@
       if (!near || near.locked) return;
       if (near.switchActiveRing()) {
         Audio.playTone(520, 0.08, 'triangle', 0.08);
+        if (!this.settings.reducedMotion) {
+          this.state.particles.burst(near.x, near.y, '#ffe291', 8, 65);
+        }
         this.ui.showBanner(`${near.name}: Switched to ${near.activeRingIndex === 0 ? 'Outer' : 'Inner'} Ring`, 1600);
       }
     }
@@ -383,6 +387,9 @@
       s.time += dt;
 
       // 1. Update Ebb / Flood Tide Oscillator
+      if (s.tideShiftFlash > 0) {
+        s.tideShiftFlash = Math.max(0, s.tideShiftFlash - dt * 1.4);
+      }
       if (s.level.tide.enabled) {
         const period = s.level.tide.period;
         const omega = (Math.PI * 2) / period;
@@ -397,6 +404,7 @@
         const sign = s.tideFactor >= 0 ? 1 : -1;
         if (sign !== s.prevTideSign) {
           s.prevTideSign = sign;
+          s.tideShiftFlash = 1.0;
           Audio.playTideShift();
         }
         const halfPeriod = period * 0.5;
