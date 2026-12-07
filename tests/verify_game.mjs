@@ -290,5 +290,23 @@ floodDial.evaluateAlignment(true, 'flood');
 assert.equal(floodDial.locked, true, 'Flood-locked dial must seal during Flood');
 console.log('✓ Level 3 gear coupling & Level 4 phase-locked tide dials verified.');
 
+// 7. Focused Level 5 spore-haze & Level 6 boss shield assertions
+Engine.startLevel(5);
+const l5Dial = Engine.state.planispheres[0];
+const orbitSpore = Engine.state.spores.find((s) => s.type === 'orbit');
+assert.ok(orbitSpore, 'Level 5 must include orbiting spore-cyclones');
+orbitSpore.x = l5Dial.x;
+orbitSpore.y = l5Dial.y;
+Engine.update(0.016);
+assert.ok(l5Dial.hazeTimer > 0, 'Spore passing over unsealed Level 5 dial should apply spore haze');
+
+Engine.startLevel(6);
+assert.equal(Engine.state.boss.shields, 4, 'Level 6 Mycelial Apex must start with 4 Blight Shields');
+const zDial = Engine.state.planispheres[0];
+zDial.rings.forEach((r) => { r.angle = r.targetAngle; });
+Engine.handlePlanisphereEvents(zDial, { newlyAlignedRing: true, newlyLocked: true });
+assert.equal(Engine.state.boss.shields, 3, 'Locking a Zenith Planisphere must shatter 1 Boss shield');
+console.log('✓ Level 5 spore-haze & Level 6 boss shield mechanics verified.');
+
 Storage.resetAll();
 console.log('ALL FULL-ENGINE VERIFICATION TESTS PASSED!');
