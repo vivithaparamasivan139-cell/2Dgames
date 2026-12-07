@@ -831,4 +831,24 @@ body {
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+  .touch-stick-zone {
+    width: 112px;
+    height: 112px;
+  }
+
+  .touch-stick-base {
+    width: 92px;
+    height: 92px;
+  }
+
+  .touch-btn-spin {
+    width: 56px;
+    height: 56px;
+    font-size: 1.45rem;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
 }
