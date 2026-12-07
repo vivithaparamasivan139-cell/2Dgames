@@ -508,12 +508,43 @@
       ctx.fillStyle = col;
       ctx.lineWidth = 1.6;
 
-      const petals = flora === 'anise' ? 8 : flora === 'fern' ? 5 : 6;
+      if (flora === 'ginkgo') {
+        for (let i = 0; i < 4; i++) {
+          ctx.save();
+          ctx.rotate((i / 4) * Math.PI * 2);
+          ctx.beginPath();
+          ctx.moveTo(4, 0);
+          ctx.lineTo(rad * 0.78, -rad * 0.28);
+          ctx.quadraticCurveTo(rad * 0.9, 0, rad * 0.78, rad * 0.28);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+        return;
+      }
+
+      if (flora === 'kelp') {
+        for (let i = 0; i < 5; i++) {
+          ctx.save();
+          ctx.rotate((i / 5) * Math.PI * 2);
+          ctx.beginPath();
+          ctx.moveTo(4, 0);
+          ctx.bezierCurveTo(rad * 0.35, -7, rad * 0.65, 7, rad * 0.88, 0);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+        return;
+      }
+
+      const petals = flora === 'anise' ? 8 : flora === 'fern' ? 5 : flora === 'nightshade' ? 3 : 6;
       for (let i = 0; i < petals; i++) {
         ctx.save();
         ctx.rotate((i / petals) * Math.PI * 2);
         ctx.beginPath();
-        ctx.ellipse(rad * 0.52, 0, rad * 0.3, 4.2, 0, 0, Math.PI * 2);
+        ctx.ellipse(rad * 0.52, 0, rad * 0.3, flora === 'nightshade' ? 6.2 : 4.2, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
         ctx.restore();
