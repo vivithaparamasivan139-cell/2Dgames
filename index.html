@@ -10,6 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>G1132: Herbarium Planisphere</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles/main.css" />
 </head>
@@ -61,7 +62,7 @@
       </div>
 
       <!-- Contextual Prompt / Tutorial Banner -->
-      <div id="hudBanner" class="hud-banner hidden"></div>
+      <div id="hudBanner" class="hud-banner hidden" role="status" aria-live="polite"></div>
 
       <!-- Boss Health Bar (Level 6) -->
       <div id="hudBossBar" class="hud-boss-bar hidden">
