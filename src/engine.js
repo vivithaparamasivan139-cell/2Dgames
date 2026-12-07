@@ -22,6 +22,7 @@
             this.startLevel(this.state.level.id);
           }
         },
+        onToggleMute: () => this.toggleMute(),
         getNearbyPlanisphere: (pt) => this.findPlanisphereAtPoint(pt),
         getPlanisphereById: (id) =>
           this.state ? this.state.planispheres.find((p) => p.id === id) : null,
@@ -50,8 +51,20 @@
 
     applySettings(s) {
       this.settings = s;
+      this.renderer.reducedMotion = !!s.reducedMotion;
       Audio.setPreferences(s.sfx, s.ambience);
       this.updateTouchVisibility();
+    }
+
+    toggleMute() {
+      const nextMute = !(this.settings.sfx || this.settings.ambience);
+      const updated = Storage.updateSettings({ sfx: nextMute, ambience: nextMute });
+      this.applySettings(updated.settings);
+      this.ui.syncSettingsUI();
+      if (nextMute && this.gameState === 'PLAYING') {
+        Audio.startAmbience();
+      }
+      this.ui.showBanner(nextMute ? 'Audio Unmuted (M)' : 'Audio Muted (M)', 1500);
     }
 
     updateTouchVisibility() {
@@ -120,6 +133,10 @@
       });
       bindSetting('optSnapAssist', (e) => {
         const updated = Storage.updateSettings({ snapAssist: e.target.checked });
+        this.applySettings(updated.settings);
+      });
+      bindSetting('optReducedMotion', (e) => {
+        const updated = Storage.updateSettings({ reducedMotion: e.target.checked });
         this.applySettings(updated.settings);
       });
 
