@@ -37,6 +37,8 @@
             this.callbacks.onTogglePause && this.callbacks.onTogglePause();
           } else if (code === 'KeyR') {
             this.callbacks.onQuickRestart && this.callbacks.onQuickRestart();
+          } else if (code === 'KeyM') {
+            this.callbacks.onToggleMute && this.callbacks.onToggleMute();
           }
         }
       });
