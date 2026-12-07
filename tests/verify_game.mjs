@@ -308,5 +308,24 @@ Engine.handlePlanisphereEvents(zDial, { newlyAlignedRing: true, newlyLocked: tru
 assert.equal(Engine.state.boss.shields, 3, 'Locking a Zenith Planisphere must shatter 1 Boss shield');
 console.log('✓ Level 5 spore-haze & Level 6 boss shield mechanics verified.');
 
+// 8. Verify reducedMotion, mute toggle, getLevelRecord & SkyPortal shockwave
+Storage.recordLevelWin(1, 1450, 3, 3, 28.4, Levels.length);
+const rec1 = Storage.getLevelRecord(1);
+assert.ok(rec1 && rec1.bestScore === 1450 && rec1.bestTime === 28.4, 'getLevelRecord must return saved metrics');
+
+Engine.applySettings(Storage.updateSettings({ reducedMotion: true }).settings);
+assert.equal(Engine.renderer.reducedMotion, true, 'Renderer must reflect reducedMotion setting');
+
+Engine.startLevel(1);
+const initialSfx = Engine.settings.sfx;
+Engine.toggleMute();
+assert.equal(Engine.settings.sfx, !initialSfx, 'toggleMute must flip audio preference');
+Engine.toggleMute();
+
+Engine.state.portal.open = true;
+Engine.state.portal.update(0.25);
+assert.ok(Engine.state.portal.shockwave > 0, 'Open SkyPortal must advance shockwave animation');
+console.log('✓ Settings, getLevelRecord, mute toggle, and portal shockwave verified.');
+
 Storage.resetAll();
 console.log('ALL FULL-ENGINE VERIFICATION TESTS PASSED!');
