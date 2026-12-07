@@ -63,6 +63,14 @@
       }
     }
 
+    formatTime(sec) {
+      if (sec == null || Number.isNaN(sec)) return '--';
+      if (sec < 60) return `${Number(sec).toFixed(1)}s`;
+      const m = Math.floor(sec / 60);
+      const s = (sec % 60).toFixed(0).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
     renderLevelGrid(onStartLevel) {
       const summary = this.storage.getCampaignSummary(this.levels.length);
       const grid = document.getElementById('levelGrid');
@@ -78,6 +86,7 @@
         const rec = summary.levels[String(lvl.id)];
         const stars = rec ? rec.stars : 0;
         const bestScore = rec ? rec.bestScore : 0;
+        const bestTimeStr = rec && rec.bestTime != null ? ` • ${this.formatTime(rec.bestTime)}` : '';
 
         const card = document.createElement('button');
         card.type = 'button';
@@ -98,7 +107,7 @@
           <div class="level-desc">${lvl.description}</div>
           <div class="level-meta">
             <span>${lvl.subtitle}</span>
-            <span>${bestScore > 0 ? `Best: ${bestScore}` : unlocked ? 'Ready' : 'Clear Prev'}</span>
+            <span>${bestScore > 0 ? `Best: ${bestScore}${bestTimeStr}` : unlocked ? 'Ready' : 'Clear Prev'}</span>
           </div>
         `;
 
@@ -119,11 +128,13 @@
       const amb = document.getElementById('optAmbience');
       const touch = document.getElementById('optTouchMode');
       const snap = document.getElementById('optSnapAssist');
+      const reduced = document.getElementById('optReducedMotion');
 
       if (sfx) sfx.checked = !!s.sfx;
       if (amb) amb.checked = !!s.ambience;
       if (touch) touch.value = s.touchMode || 'auto';
       if (snap) snap.checked = s.snapAssist !== false;
+      if (reduced) reduced.checked = !!s.reducedMotion;
     }
 
     setTouchControlsVisible(visible) {
@@ -233,6 +244,8 @@
       document.getElementById('lcBaseScore').textContent = String(result.baseScore);
       document.getElementById('lcBonusScore').textContent = `+${result.bonusScore}`;
       document.getElementById('lcSpecimens').textContent = `${result.specimens} / ${result.totalSpecimens}`;
+      const lcTimeEl = document.getElementById('lcTime');
+      if (lcTimeEl) lcTimeEl.textContent = this.formatTime(result.elapsedSec);
       document.getElementById('lcTotalScore').textContent = String(result.totalScore);
       this.showScreen('complete');
     }
