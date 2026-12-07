@@ -12,7 +12,8 @@
       sfx: true,
       ambience: true,
       touchMode: 'auto', // 'auto' | 'on' | 'off'
-      snapAssist: true
+      snapAssist: true,
+      reducedMotion: false
     }
   };
 
@@ -89,6 +90,11 @@
     return fresh;
   }
 
+  function getLevelRecord(levelId) {
+    const data = load();
+    return data.levels[String(levelId)] || null;
+  }
+
   function getCampaignSummary(totalLevels) {
     const data = load();
     let totalScore = 0;
@@ -120,6 +126,7 @@
     recordLevelWin,
     updateSettings,
     resetAll,
+    getLevelRecord,
     getCampaignSummary
   };
 })(typeof window !== 'undefined' ? window : globalThis);
