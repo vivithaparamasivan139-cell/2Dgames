@@ -397,6 +397,27 @@
           ctx.arc(0, 0, p.interactRadius - 12, 0, Math.PI * 2);
           ctx.stroke();
           ctx.setLineDash([]);
+
+          // Active ring angle readout
+          const activeRing = p.rings[p.activeRingIndex];
+          if (activeRing) {
+            let diff = (activeRing.targetAngle - activeRing.angle + 540) % 360 - 180;
+            const label = activeRing.aligned
+              ? 'ALIGNED'
+              : `${diff >= 0 ? '+' : ''}${Math.round(diff)}°`;
+            ctx.fillStyle = activeRing.aligned ? '#5ce0b0' : '#f5d17a';
+            ctx.font = '700 10px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(label, 0, -p.radius - 26);
+          }
+        } else if (state.level.id === 1 && !p.locked && !this.reducedMotion) {
+          // Gentle tutorial beacon ring on Level 1
+          const pulse = (Math.sin(state.time * 4) + 1) * 0.5;
+          ctx.strokeStyle = `rgba(92, 224, 176, ${(0.25 + pulse * 0.4).toFixed(2)})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.radius + 14 + pulse * 8, 0, Math.PI * 2);
+          ctx.stroke();
         }
 
         // Tide-lock outer indicator
