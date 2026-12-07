@@ -429,6 +429,7 @@
       this.radius = cfg.radius || 34;
       this.open = false;
       this.openAnim = 0;
+      this.shockwave = 0;
       this.spin = 0;
     }
 
@@ -436,6 +437,9 @@
       this.spin += dt * (this.open ? 2.4 : 0.6);
       if (this.open && this.openAnim < 1) {
         this.openAnim = Math.min(1, this.openAnim + dt * 1.8);
+      }
+      if (this.open && this.shockwave < 1) {
+        this.shockwave = Math.min(1, this.shockwave + dt * 1.4);
       }
     }
   }
