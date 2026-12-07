@@ -1,5 +1,6 @@
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,10 +29,21 @@ const server = http.createServer((req, res) => {
   }
 
   const ext = path.extname(fullPath).toLowerCase();
-  res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+  res.writeHead(200, {
+    'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+    'Cache-Control': 'no-cache'
+  });
   fs.createReadStream(fullPath).pipe(res);
 });
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`G1132: Herbarium Planisphere running at http://localhost:${PORT}`);
+  const nets = os.networkInterfaces();
+  for (const name of Object.keys(nets)) {
+    for (const net of nets[name] || []) {
+      if (net.family === 'IPv4' && !net.internal) {
+        console.log(`Android / LAN URL: http://${net.address}:${PORT}`);
+      }
+    }
+  }
 });
