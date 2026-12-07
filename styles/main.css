@@ -169,6 +169,16 @@ body {
   transform: scale(0.98);
 }
 
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.level-card:focus-visible,
+.touch-btn:focus-visible,
+.setting-row input:focus-visible,
+.setting-row select:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
 .btn-primary {
   background: linear-gradient(135deg, #2b7a62, #1f5c58);
   border-color: var(--accent-emerald);
