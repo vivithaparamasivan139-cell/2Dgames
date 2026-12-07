@@ -71,8 +71,17 @@
       setTimeout(() => this.playTone(783.99, 0.25, 'triangle', 0.11), 70);
     }
 
-    playPlanisphereLock() {
-      [440, 554.37, 659.25, 880].forEach((f, idx) => {
+    playPlanisphereLock(flora) {
+      const chords = {
+        fern: [440, 554.37, 659.25, 880],
+        lotus: [392, 493.88, 587.33, 783.99],
+        ginkgo: [493.88, 622.25, 739.99, 987.77],
+        anise: [523.25, 659.25, 783.99, 1046.5],
+        kelp: [349.23, 440, 523.25, 698.46],
+        nightshade: [415.3, 523.25, 622.25, 830.61]
+      };
+      const notes = chords[flora] || chords.fern;
+      notes.forEach((f, idx) => {
         setTimeout(() => this.playTone(f, 0.28, 'sine', 0.11), idx * 55);
       });
     }
