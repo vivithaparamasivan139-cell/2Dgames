@@ -27,3 +27,8 @@ node tests/verify_game.mjs
 ```
 
 Open `http://localhost:4173` in Chrome/Edge or on Android Chrome over the same Wi-Fi, or open `index.html` directly.
+
+## Android & GitHub Pages
+
+- **Android PWA:** Open the served URL in Android Chrome and tap **Add to Home screen** to install it as a standalone fullscreen app with touch controls (`manifest.json`).
+- **GitHub Pages:** Enable **Settings → Pages → Deploy from `main` branch** in your GitHub repository to host the game directly with zero build step.
