@@ -10,3 +10,20 @@ A 2D HTML5 Canvas botanical puzzle-action game set inside tidal glass conservato
 4. **The Tidal Astrolabe Gallery** — Phase-locked constellations (Flood-only & Ebb-only dials) and pursuing Hunter Spore-Motes.
 5. **The Overgrown Orrery** — Multi-ring coupled tide dials, orbiting spore-cyclones, and spore-haze dial slowing.
 6. **The Zenith Conservatory (Final Boss)** — Shatter the **Mycelial Apex**'s 4 Blight Shields by aligning all 4 Zenith Planispheres across reversing tides to open the Grand Sky Portal.
+
+## Controls
+
+- **Desktop:** `WASD` / `Arrow Keys` move • `Q` / `E` or `Z` / `X` spin planisphere • `Space` / `F` switch inner/outer ring • `P` / `Esc` pause • `R` quick restart • `M` mute audio • Mouse drag directly on nearby dials.
+- **Android / Touch:** Virtual left thumbstick moves • `⟲` / `⟳` spin dial • `RING` switches inner/outer ring • Direct touch-drag on nearby dials.
+
+## Running & Testing
+
+```bash
+# Start built-in zero-dependency static server
+node server.mjs
+
+# Run automated 6-level engine & geometry test suite
+node tests/verify_game.mjs
+```
+
+Open `http://localhost:4173` in Chrome/Edge or on Android Chrome over the same Wi-Fi, or open `index.html` directly.
