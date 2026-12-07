@@ -342,7 +342,7 @@
         this.state.particles.burst(node.x, node.y, '#f5d17a', 10, 85);
       }
       if (res.newlyLocked) {
-        Audio.playPlanisphereLock();
+        Audio.playPlanisphereLock(node.flora);
         this.state.score += 250;
         this.state.particles.burst(node.x, node.y, '#5ce0b0', 22, 135);
         this.ui.showBanner(`${node.name} Constellation Revealed!`, 2400);
@@ -578,7 +578,8 @@
         bonusScore,
         totalScore,
         specimens: s.specimensCollected,
-        totalSpecimens: s.totalSpecimens
+        totalSpecimens: s.totalSpecimens,
+        elapsedSec: Number(s.time.toFixed(1))
       };
 
       this.updateTouchVisibility();
